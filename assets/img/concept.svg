@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="ONDO の店内イメージ：アーチ窓から朝の光が差し込む、ベージュとブラウンを基調にした韓国風カフェの室内">
+  <defs>
+    <!-- 壁の柔らかなグラデーション -->
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6EFE4"/>
+      <stop offset="1" stop-color="#EFE5D5"/>
+    </linearGradient>
+    <!-- 窓の外：朝の光 -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EDEFE9"/>
+      <stop offset="0.55" stop-color="#E3E7DE"/>
+      <stop offset="1" stop-color="#DBE0D2"/>
+    </linearGradient>
+    <!-- 窓から差し込む光のビーム -->
+    <linearGradient id="beam" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#FFFDF6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFFDF6" stop-opacity="0"/>
+    </linearGradient>
+    <!-- 床 -->
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E4D6C0"/>
+      <stop offset="1" stop-color="#D8C7AC"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="0.5" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#FBEFD6" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#FBEFD6" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="archClip">
+      <path d="M150 540 L150 300 A170 170 0 0 1 490 300 L490 540 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- 壁 -->
+  <rect x="0" y="0" width="800" height="760" fill="url(#wall)"/>
+  <!-- 床 -->
+  <rect x="0" y="720" width="800" height="280" fill="url(#floor)"/>
+  <!-- 巾木 -->
+  <rect x="0" y="712" width="800" height="12" fill="#CDB99C"/>
+  <!-- 床板の継ぎ目 -->
+  <g stroke="#C9B79C" stroke-width="2" opacity="0.6">
+    <line x1="0" y1="800" x2="800" y2="800"/>
+    <line x1="0" y1="890" x2="800" y2="890"/>
+    <line x1="260" y1="724" x2="220" y2="1000"/>
+    <line x1="540" y1="724" x2="600" y2="1000"/>
+  </g>
+
+  <!-- ============ アーチ窓 ============ -->
+  <!-- 窓枠の外周（淡いブラウン） -->
+  <path d="M132 552 L132 300 A188 188 0 0 1 508 300 L508 552 Z" fill="#D9C7AC"/>
+  <!-- ガラス（外の景色） -->
+  <g clip-path="url(#archClip)">
+    <rect x="150" y="120" width="340" height="430" fill="url(#sky)"/>
+    <!-- 外の遠景・丘 -->
+    <ellipse cx="250" cy="560" rx="220" ry="120" fill="#CBD3C0" opacity="0.7"/>
+    <ellipse cx="470" cy="580" rx="200" ry="110" fill="#BFC9B2" opacity="0.6"/>
+    <!-- 外の木のシルエット -->
+    <g fill="#9FB294" opacity="0.7">
+      <rect x="178" y="360" width="8" height="190"/>
+      <circle cx="182" cy="350" r="46"/>
+      <circle cx="150" cy="380" r="34"/>
+      <circle cx="214" cy="378" r="36"/>
+    </g>
+    <g fill="#AEBFA0" opacity="0.6">
+      <rect x="430" y="400" width="6" height="150"/>
+      <circle cx="433" cy="392" r="34"/>
+      <circle cx="408" cy="412" r="26"/>
+      <circle cx="458" cy="410" r="26"/>
+    </g>
+  </g>
+  <!-- 窓の桟（十字＋アーチ分割） -->
+  <g stroke="#CDB996" stroke-width="9" fill="none" stroke-linecap="round">
+    <line x1="320" y1="160" x2="320" y2="540"/>
+    <line x1="158" y1="350" x2="482" y2="350"/>
+    <path d="M150 300 A170 170 0 0 1 490 300" />
+  </g>
+  <!-- 内枠の縁取り -->
+  <path d="M150 540 L150 300 A170 170 0 0 1 490 300 L490 540 Z" fill="none" stroke="#BFA985" stroke-width="6"/>
+
+  <!-- 差し込む光のビーム -->
+  <polygon points="300,200 470,360 540,720 130,720" fill="url(#beam)"/>
+
+  <!-- ============ ペンダントライト ============ -->
+  <line x1="635" y1="0" x2="635" y2="150" stroke="#8A6F4E" stroke-width="4"/>
+  <ellipse cx="635" cy="250" rx="120" ry="120" fill="url(#lampGlow)"/>
+  <path d="M575 150 Q635 120 695 150 L678 210 Q635 224 592 210 Z" fill="#F2E7D2"/>
+  <path d="M592 210 Q635 232 678 210 L676 218 Q635 240 594 218 Z" fill="#E4D4B6"/>
+
+  <!-- ============ 壁の小さな額 ============ -->
+  <rect x="612" y="330" width="86" height="110" rx="4" fill="#FBF8F3" stroke="#C9B79C" stroke-width="4"/>
+  <path d="M626 418 L652 372 L672 400 L686 384 L686 418 Z" fill="#CBB79A"/>
+  <circle cx="640" cy="358" r="9" fill="#D8C7AC"/>
+
+  <!-- ============ 木のテーブル ============ -->
+  <ellipse cx="430" cy="690" rx="240" ry="40" fill="#A9885E"/>
+  <ellipse cx="430" cy="678" rx="240" ry="40" fill="#BB9A6E"/>
+  <ellipse cx="430" cy="678" rx="210" ry="32" fill="#C8A878" opacity="0.55"/>
+  <!-- 脚 -->
+  <rect x="300" y="700" width="14" height="120" rx="6" fill="#8A6F4E"/>
+  <rect x="548" y="700" width="14" height="120" rx="6" fill="#8A6F4E"/>
+
+  <!-- コーヒーカップ（ONDO の一杯） -->
+  <ellipse cx="360" cy="666" rx="48" ry="14" fill="#6B5746" opacity="0.18"/>
+  <path d="M334 628 Q336 664 360 664 Q384 664 386 628 Z" fill="#FFFFFF"/>
+  <ellipse cx="360" cy="628" rx="26" ry="8" fill="#EFE7DA"/>
+  <ellipse cx="360" cy="628" rx="18" ry="5" fill="#6B5746"/>
+  <path d="M386 634 q22 2 18 20 q-3 12 -18 10" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+  <!-- 湯気 -->
+  <g stroke="#FFFFFF" stroke-width="4" fill="none" opacity="0.55" stroke-linecap="round">
+    <path d="M352 606 q-8 -14 0 -26 q8 -12 0 -24"/>
+    <path d="M370 606 q-8 -14 0 -26 q8 -12 0 -24"/>
+  </g>
+
+  <!-- 小さな花瓶＋ユーカリ（グリーンのアクセント） -->
+  <path d="M520 668 Q516 632 540 632 Q564 632 560 668 Z" fill="#EDE3D2"/>
+  <ellipse cx="540" cy="634" rx="20" ry="5" fill="#DCCFB8"/>
+  <g stroke="#3E5A47" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M540 634 C536 600 524 584 512 566"/>
+    <path d="M540 634 C546 602 560 588 574 572"/>
+    <path d="M540 634 C540 600 540 586 540 560"/>
+  </g>
+  <g fill="#4A6A54">
+    <ellipse cx="512" cy="566" rx="9" ry="5" transform="rotate(-35 512 566)"/>
+    <ellipse cx="522" cy="582" rx="9" ry="5" transform="rotate(-35 522 582)"/>
+    <ellipse cx="574" cy="572" rx="9" ry="5" transform="rotate(35 574 572)"/>
+    <ellipse cx="562" cy="588" rx="9" ry="5" transform="rotate(35 562 588)"/>
+    <ellipse cx="540" cy="560" rx="8" ry="5"/>
+    <ellipse cx="540" cy="578" rx="9" ry="5"/>
+  </g>
+
+  <!-- ============ 床の観葉植物 ============ -->
+  <!-- 鉢 -->
+  <path d="M95 780 Q92 870 150 870 Q208 870 205 780 Z" fill="#D8C7AC"/>
+  <path d="M88 776 Q150 800 212 776 L205 800 Q150 822 95 800 Z" fill="#C9B79C"/>
+  <!-- 茎と葉（深いグリーン） -->
+  <g stroke="#3E5A47" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M150 778 C120 700 110 640 96 588"/>
+    <path d="M150 778 C170 700 184 648 200 596"/>
+    <path d="M150 778 C150 700 150 648 150 580"/>
+  </g>
+  <g fill="#3E5A47">
+    <path d="M96 588 q-34 -6 -42 -40 q34 -2 50 26 Z"/>
+    <path d="M96 588 q30 -16 30 -52 q-30 12 -34 48 Z"/>
+    <path d="M200 596 q34 -8 40 -42 q-34 0 -50 28 Z"/>
+    <path d="M200 596 q-28 -18 -26 -54 q28 14 32 50 Z"/>
+  </g>
+  <g fill="#4A6A54">
+    <path d="M150 580 q-30 -14 -30 -54 q30 12 36 50 Z"/>
+    <path d="M150 580 q30 -14 30 -54 q-30 12 -36 50 Z"/>
+  </g>
+
+  <!-- ============ 丸スツール ============ -->
+  <ellipse cx="640" cy="742" rx="62" ry="20" fill="#C09A6C"/>
+  <ellipse cx="640" cy="734" rx="62" ry="20" fill="#D2AE7E"/>
+  <rect x="588" y="742" width="10" height="100" rx="5" fill="#9A7C56"/>
+  <rect x="682" y="742" width="10" height="100" rx="5" fill="#9A7C56"/>
+  <rect x="600" y="800" width="80" height="9" rx="4" fill="#9A7C56"/>
+
+  <!-- 全体に乗せる柔らかい光 -->
+  <rect x="0" y="0" width="800" height="1000" fill="url(#beam)" opacity="0.25"/>
+</svg>

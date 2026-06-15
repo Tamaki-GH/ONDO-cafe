@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+       店名・基本情報 ★差し替えポイント（README参照）
+       仮店名: 온도 / ONDO（韓国語で「温度・ぬくもり」の意）
+       オープン: 2026.07.01 渋谷
+       ============================================================ -->
+  <title>ONDO ｜ 온도 ｜ 2026.07.01 渋谷オープン</title>
+  <meta name="description" content="2026年7月1日、渋谷にオープンする韓国風カフェ「ONDO（온도）」。ちょうどいい温度で過ごす、ふたりの時間を。" />
+
+  <!-- OGP（SNSシェア用・★URLと画像は差し替え） -->
+  <meta property="og:title" content="ONDO ｜ 온도 ｜ 渋谷の韓国風カフェ" />
+  <meta property="og:description" content="ちょうどいい温度で、ふたりの時間を。2026.07.01 OPEN" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: 見出し=明朝 / 本文=ゴシック -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============================== ヘッダー / ナビ ============================== -->
+  <header class="site-header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="ONDO ホーム">
+        <span class="logo__ko">온도</span>
+        <span class="logo__en">ONDO</span>
+      </a>
+
+      <nav class="nav" id="globalNav" aria-label="グローバルナビゲーション">
+        <ul class="nav__list">
+          <li><a href="#concept" class="nav__link">Concept</a></li>
+          <li><a href="#menu" class="nav__link">Menu</a></li>
+          <li><a href="#reserve" class="nav__link">Reserve</a></li>
+          <li><a href="#access" class="nav__link">Access</a></li>
+          <li class="nav__cta-wrap"><a href="#reserve" class="btn btn--small">予約する</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-controls="globalNav" aria-expanded="false" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================== ヒーロー ============================== -->
+    <section class="hero" id="hero">
+      <!-- 外観写真をベージュ背景にぼかして溶け込ませる（差し替え: assets/img/exterior.jpg を上書き） -->
+      <img class="hero__bg" src="assets/img/exterior.jpg" alt="" aria-hidden="true" />
+      <div class="hero__overlay"></div>
+      <div class="container hero__content fade-in">
+        <p class="hero__badge">2026.07.01 OPEN — SHIBUYA</p>
+        <h1 class="hero__title">ちょうどいい温度で、<br />ふたりの時間を。</h1>
+        <p class="hero__lead">韓国の街角で出会うような、シンプルで心地よいカフェ。<br />余白のある空間で、特別じゃない一日を少しだけ特別に。</p>
+        <a href="#reserve" class="btn btn--hero">予約する</a>
+      </div>
+      <a href="#concept" class="hero__scroll" aria-label="下へスクロール">Scroll</a>
+    </section>
+
+    <!-- ============================== コンセプト ============================== -->
+    <section class="section concept" id="concept">
+      <div class="container concept__grid">
+        <div class="concept__text fade-in">
+          <p class="section__label">Concept</p>
+          <h2 class="section__title">温度のある、<br />ちいさな贅沢。</h2>
+          <p class="concept__body">
+            「온도（オンド）」は、韓国語で“温度”を意味します。<br />
+            熱すぎず、冷たすぎず。手にしたカップのぬくもりのように、
+            ちょうどいい距離感で過ごせる場所をつくりました。
+          </p>
+          <p class="concept__body">
+            白を基調にした余白のある空間に、ベージュとブラウンのやわらかな色合い。
+            友人とのおしゃべりも、ふたりだけの静かな時間も。
+            あなたの“ちょうどいい”が、ここにあります。
+          </p>
+        </div>
+        <!-- ★店内写真:  assets/img/concept.jpg を置くと自動で表示されます（推奨: 縦長4:5・横1200px以上）。
+             写真が未設置の間は concept.svg（イラスト）にフォールバックします。 -->
+        <div class="concept__media fade-in">
+          <img class="concept__img" src="assets/img/concept.jpg"
+               onerror="this.onerror=null; this.src='assets/img/concept.svg';"
+               alt="ベージュとブラウンを基調にした、韓国風カフェ ONDO の店内" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== メニュー ============================== -->
+    <section class="section menu" id="menu">
+      <div class="container">
+        <div class="section__head fade-in">
+          <p class="section__label">Menu</p>
+          <h2 class="section__title">Menu</h2>
+          <p class="section__desc">渋谷の朝から夜まで寄り添う、季節のドリンクとデザート。</p>
+        </div>
+
+        <!-- Coffee -->
+        <div class="menu__group fade-in">
+          <h3 class="menu__category">Coffee</h3>
+          <div class="menu__list">
+            <details class="menu__item">
+              <summary class="menu__item-head">
+                <span class="menu__name">ONDO ブレンド</span>
+                <span class="menu__price">¥580</span>
+                <span class="menu__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="menu__detail">
+                <img class="menu__photo" src="assets/img/menu-blend.jpg" alt="ONDO ブレンドコーヒー" loading="lazy" />
+                <div class="menu__detail-body">
+                  <p class="menu__note">深煎りの香ばしさとやさしい余韻。一日のはじまりに寄り添う、ONDO の看板の一杯です。</p>
+                  <p class="allergen">アレルゲン: <span class="allergen__tag">—</span></p>
+                </div>
+              </div>
+            </details>
+            <details class="menu__item">
+              <summary class="menu__item-head">
+                <span class="menu__name">カフェラテ</span>
+                <span class="menu__price">¥620</span>
+                <span class="menu__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="menu__detail">
+                <img class="menu__photo" src="assets/img/menu-latte.jpg" alt="カフェラテ" loading="lazy" />
+                <div class="menu__detail-body">
+                  <p class="menu__note">なめらかなスチームミルクと、相性のよいエスプレッソ。やさしい口あたりの定番ラテ。</p>
+                  <p class="allergen">アレルゲン: <span class="allergen__tag">乳</span></p>
+                </div>
+              </div>
+            </details>
+            <details class="menu__item">
+              <summary class="menu__item-head">
+                <span class="menu__name">アインシュペナー</span>
+                <span class="menu__price">¥680</span>
+                <span class="menu__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="menu__detail">
+                <img class="menu__photo" src="assets/img/menu-einspanner.jpg" alt="アインシュペナー" loading="lazy" />
+                <div class="menu__detail-body">
+                  <p class="menu__note">ふんわりクリームと深いコーヒーが重なる、韓国カフェ定番の一杯。混ぜずにそのまま召し上がれ。</p>
+                  <p class="allergen">アレルゲン: <span class="allergen__tag">乳</span></p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Drink -->
+        <div class="menu__group fade-in">
+          <h3 class="menu__category">Drink</h3>
+          <div class="menu__list">
+            <details class="menu__item">
+              <summary class="menu__item-head">
+                <span class="menu__name">ミスカル ラテ</span>
+                <span class="menu__price">¥650</span>
+                <span class="menu__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="menu__detail">
+                <img class="menu__photo" src="assets/img/menu-misugaru.jpg" alt="ミスカル ラテ" loading="lazy" />
+                <div class="menu__detail-body">
+                  <p class="menu__note">香ばしい韓国伝統の穀物（ミスカル）を使った、ほっと落ち着くラテ。栄養たっぷりで小腹満たしにも。</p>
+                  <p class="allergen">アレルゲン: <span class="allergen__tag">乳</span><span class="allergen__tag">小麦</span></p>
+                </div>
+              </div>
+            </details>
+            <details class="menu__item">
+              <summary class="menu__item-head">
+                <span class="menu__name">ゆず エイド</span>
+                <span class="menu__price">¥600</span>
+                <span class="menu__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="menu__detail">
+                <img class="menu__photo" src="assets/img/menu-yuzu.jpg" alt="ゆず エイド" loading="lazy" />
+                <div class="menu__detail-body">
+                  <p class="menu__note">自家製ゆず茶を炭酸で割った、爽やかなスパークリング。すっきりとした甘さで気分もリフレッシュ。</p>
+                  <p class="allergen">アレルゲン: <span class="allergen__tag">—</span></p>
+                </div>
+              </div>
+            </details>
+            <details class="menu__item">
+              <summary class="menu__item-head">
+                <span class="menu__name">いちごミルク</span>
+                <span class="menu__price">¥680</span>
+                <span class="menu__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="menu__detail">
+                <img class="menu__photo" src="assets/img/menu-strawberry.jpg" alt="いちごミルク" loading="lazy" />
+                <div class="menu__detail-body">
+                  <p class="menu__note">ごろっと苺の果肉の食感が楽しい、写真映えするピンクのミルク。やさしい甘さで人気の一杯。</p>
+                  <p class="allergen">アレルゲン: <span class="allergen__tag">乳</span></p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Dessert -->
+        <div class="menu__group fade-in">
+          <h3 class="menu__category">Dessert</h3>
+          <div class="menu__list">
+            <details class="menu__item">
+              <summary class="menu__item-head">
+                <span class="menu__name">トゥンカロン</span>
+                <span class="menu__price">¥480</span>
+                <span class="menu__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="menu__detail">
+                <img class="menu__photo" src="assets/img/menu-ttungcaron.jpg" alt="トゥンカロン" loading="lazy" />
+                <div class="menu__detail-body">
+                  <p class="menu__note">韓国生まれの“太った”マカロン。たっぷりクリームをサンドした、見た目も可愛い日替わり3種。</p>
+                  <p class="allergen">アレルゲン: <span class="allergen__tag">卵</span><span class="allergen__tag">乳</span><span class="allergen__tag">ナッツ</span></p>
+                </div>
+              </div>
+            </details>
+            <details class="menu__item">
+              <summary class="menu__item-head">
+                <span class="menu__name">クロッフル</span>
+                <span class="menu__price">¥620</span>
+                <span class="menu__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="menu__detail">
+                <img class="menu__photo" src="assets/img/menu-croffle.jpg" alt="クロッフル" loading="lazy" />
+                <div class="menu__detail-body">
+                  <p class="menu__note">クロワッサン生地を焼き上げたワッフル。外はさっくり、中はもっちり。シロップとアイスを添えて。</p>
+                  <p class="allergen">アレルゲン: <span class="allergen__tag">卵</span><span class="allergen__tag">乳</span><span class="allergen__tag">小麦</span></p>
+                </div>
+              </div>
+            </details>
+            <details class="menu__item">
+              <summary class="menu__item-head">
+                <span class="menu__name">ソルビン（ミニ）</span>
+                <span class="menu__price">¥780</span>
+                <span class="menu__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="menu__detail">
+                <img class="menu__photo" src="assets/img/menu-sulbing.jpg" alt="ソルビン（ミニ）" loading="lazy" />
+                <div class="menu__detail-body">
+                  <p class="menu__note">きなこが香る、ふわふわの韓国かき氷。ひとりでも、ふたりでシェアしても楽しめるミニサイズ。</p>
+                  <p class="allergen">アレルゲン: <span class="allergen__tag">乳</span><span class="allergen__tag">大豆</span></p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- アレルゲン凡例 -->
+        <div class="allergen-legend fade-in">
+          <p class="allergen-legend__title">アレルギー表示について</p>
+          <p class="allergen-legend__body">
+            メニューに含まれる主なアレルゲンを表示しています（卵・乳・小麦・そば・落花生・えび・かに＝特定原材料7品目に準じ、ナッツ・大豆等も併記）。
+            「—」は特定原材料等の使用がないことを表します。製造工程上、微量に混入する可能性があります。
+            重度のアレルギーをお持ちの方は、ご注文前にスタッフへお声がけください。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 予約フォーム ============================== -->
+    <section class="section reserve" id="reserve">
+      <div class="container reserve__inner">
+        <div class="section__head fade-in">
+          <p class="section__label">Reservation</p>
+          <h2 class="section__title">ご予約</h2>
+          <p class="section__desc">下記フォームよりお気軽にご予約ください。確認のご連絡を差し上げます。</p>
+        </div>
+
+        <!--
+          ★予約フォーム送信先（action）差し替えポイント
+          Formspree等の外部サービスのエンドポイントURLを action に設定してください。
+          例: action="https://formspree.io/f/xxxxxxx"
+          現状はプレースホルダのため、送信はJS側でデモ的に受付完了表示に切り替えます。
+        -->
+        <form class="reserve__form fade-in" id="reserveForm"
+              action="https://formspree.io/f/REPLACE_ME"
+              method="POST" novalidate>
+          <div class="form__row">
+            <label class="form__field">
+              <span class="form__label">お名前 <em>必須</em></span>
+              <input type="text" name="name" required autocomplete="name" placeholder="山田 花子" />
+            </label>
+            <label class="form__field">
+              <span class="form__label">人数 <em>必須</em></span>
+              <select name="guests" required>
+                <option value="">選択してください</option>
+                <option value="1">1名</option>
+                <option value="2">2名</option>
+                <option value="3">3名</option>
+                <option value="4">4名</option>
+                <option value="5+">5名以上</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form__row">
+            <label class="form__field">
+              <span class="form__label">希望日 <em>必須</em></span>
+              <input type="date" name="date" required />
+            </label>
+            <label class="form__field">
+              <span class="form__label">希望時間 <em>必須</em></span>
+              <!-- 15分刻みのスロットを js/main.js で生成（営業時間に合わせて変更可） -->
+              <select name="time" id="reserveTime" required>
+                <option value="">選択してください</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form__row">
+            <label class="form__field">
+              <span class="form__label">メールアドレス <em>必須</em></span>
+              <input type="email" name="email" required autocomplete="email" placeholder="example@mail.com" />
+            </label>
+            <label class="form__field">
+              <span class="form__label">電話番号</span>
+              <input type="tel" name="tel" autocomplete="tel" placeholder="090-1234-5678" />
+            </label>
+          </div>
+
+          <label class="form__field form__field--full">
+            <span class="form__label">ご要望（任意）</span>
+            <textarea name="message" rows="4" placeholder="アレルギーやお席のご希望などがあればご記入ください。"></textarea>
+          </label>
+
+          <p class="form__error" id="formError" role="alert" hidden>入力内容をご確認ください。赤い項目をご記入のうえ、再度お試しください。</p>
+
+          <button type="submit" class="btn btn--full" id="submitBtn">予約を送信する</button>
+
+          <p class="form__success" id="formSuccess" role="status" hidden>
+            ご予約ありがとうございます。確認のご連絡を差し上げますので、しばらくお待ちください。
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================== 店舗情報 / アクセス ============================== -->
+    <section class="section access" id="access">
+      <div class="container access__grid">
+        <div class="access__info fade-in">
+          <p class="section__label">Access</p>
+          <h2 class="section__title">店舗情報</h2>
+          <dl class="info-list">
+            <div class="info-list__row">
+              <dt>店名</dt><dd>온도 / ONDO</dd>
+            </div>
+            <div class="info-list__row">
+              <!-- ★住所差し替え -->
+              <dt>住所</dt><dd>〒150-0000 東京都渋谷区○○ 0-0-0 ○○ビル 1F</dd>
+            </div>
+            <div class="info-list__row">
+              <dt>営業時間</dt><dd>10:00 – 20:00（L.O. 19:30）</dd>
+            </div>
+            <div class="info-list__row">
+              <dt>定休日</dt><dd>不定休</dd>
+            </div>
+            <div class="info-list__row">
+              <!-- ★電話番号差し替え -->
+              <dt>電話</dt><dd><a href="tel:0300000000">03-0000-0000</a></dd>
+            </div>
+            <div class="info-list__row">
+              <dt>SNS</dt>
+              <dd>
+                <!-- ★Instagram URL差し替え -->
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram @ondo_shibuya</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="access__map fade-in">
+          <!-- ★Google Maps差し替え: 下記iframeのsrcを実店舗の埋め込みURLに置換（現状は渋谷駅周辺の汎用表示） -->
+          <iframe
+            title="ONDO 地図（渋谷）"
+            src="https://www.google.com/maps?q=%E6%B8%8B%E8%B0%B7%E9%A7%85&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================== フッター ============================== -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <a href="#top" class="logo logo--footer">
+        <span class="logo__ko">온도</span>
+        <span class="logo__en">ONDO</span>
+      </a>
+      <ul class="footer__nav">
+        <li><a href="#concept">Concept</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reserve">Reserve</a></li>
+        <li><a href="#access">Access</a></li>
+      </ul>
+      <div class="footer__sns">
+        <!-- ★Instagram URL差し替え -->
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg class="icon-ig" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5.5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+      </div>
+      <p class="footer__copy">© 2026 ONDO. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- トップへ戻るボタン（スクロール時に出現・コーヒーカップのベクターアイコン） -->
+  <a href="#top" class="back-to-top" id="backToTop" aria-label="ページの先頭へ戻る">
+    <svg class="back-to-top__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- 湯気 -->
+      <path d="M7.5 2.8c-.7 1-.7 2 0 3" />
+      <path d="M10.5 2.4c-.7 1-.7 2 0 3" />
+      <path d="M13.5 2.8c-.7 1-.7 2 0 3" />
+      <!-- カップ -->
+      <path d="M5.5 8.5h10v3.2a5 5 0 0 1-5 5 5 5 0 0 1-5-5V8.5Z" />
+      <!-- 取っ手 -->
+      <path d="M15.5 9.6h1.6a2.4 2.4 0 0 1 0 4.8h-1.6" />
+      <!-- ソーサー -->
+      <ellipse cx="10.5" cy="20" rx="7.5" ry="1.3" />
+    </svg>
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

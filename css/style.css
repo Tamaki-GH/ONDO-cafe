@@ -1,0 +1,549 @@
+/* ============================================================
+   ONDO（온도）渋谷カフェ — スタイルシート
+   配色・余白は CSS変数（:root）で一元管理。色変更はここだけでOK。
+   ============================================================ */
+
+:root {
+  /* --- カラー（★ブランドカラー変更はここ） --- */
+  --bg: #FBF8F3;          /* 背景：オフホワイト */
+  --surface: #FFFFFF;     /* カード等の面 */
+  --beige: #E7DBC9;       /* ベージュ */
+  --beige-deep: #C9B79C;  /* 濃いベージュ */
+  --brown: #6B5746;       /* 見出し・サブ文字 */
+  --ink: #3A2E25;         /* 本文（濃いブラウン） */
+  --muted: #9A8B7B;       /* 補助文字 */
+  --accent: #3E5A47;      /* アクセント：深いグリーン */
+  --accent-soft: #5A7A65;
+  --line: #EAE2D6;        /* 罫線 */
+  --error: #B4533F;
+
+  /* --- タイポグラフィ --- */
+  --font-serif: "Noto Serif JP", serif;
+  --font-sans: "Noto Sans JP", system-ui, sans-serif;
+
+  /* --- レイアウト --- */
+  --container: 1080px;
+  --gutter: clamp(20px, 5vw, 40px);
+  --radius: 14px;
+  --section-pad: clamp(64px, 11vw, 130px);
+}
+
+/* ---------- Reset / Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.85;
+  letter-spacing: .02em;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; transition: color .25s, opacity .25s; }
+a:hover { opacity: .7; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; line-height: 1.45; margin: 0; }
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- 共通：セクション見出し ---------- */
+.section { padding-block: var(--section-pad); }
+.section__head { text-align: center; margin-bottom: clamp(40px, 6vw, 72px); }
+.section__label {
+  font-family: var(--font-serif);
+  font-size: .82rem;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 14px;
+}
+.section__title {
+  font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+  color: var(--brown);
+  letter-spacing: .04em;
+}
+.section__desc { color: var(--muted); margin-top: 18px; font-size: .95rem; }
+
+/* ---------- ボタン ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: .95rem;
+  letter-spacing: .12em;
+  color: #fff;
+  background: var(--accent);
+  padding: 15px 38px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .3s, color .3s, opacity .3s;
+}
+.btn:hover { background: var(--accent-soft); opacity: 1; }
+.btn--small { padding: 10px 22px; font-size: .82rem; }
+.btn--hero { padding: 16px 48px; font-size: 1rem; }
+.btn--full { width: 100%; border: none; font-size: 1rem; padding: 17px; }
+
+/* ============================================================
+   ヘッダー / ナビ
+   ============================================================ */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  background: rgba(251, 248, 243, .82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s, background .3s;
+}
+.site-header.is-scrolled { border-bottom-color: var(--line); }
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.logo { display: flex; align-items: baseline; gap: 9px; }
+.logo__ko { font-family: var(--font-serif); font-size: 1.35rem; color: var(--brown); }
+.logo__en { font-family: var(--font-serif); font-size: .9rem; letter-spacing: .3em; color: var(--accent); }
+
+.nav__list { display: flex; align-items: center; gap: 34px; }
+.nav__link {
+  font-size: .9rem;
+  letter-spacing: .08em;
+  color: var(--brown);
+  position: relative;
+}
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -6px;
+  width: 0; height: 1px;
+  background: var(--accent);
+  transition: width .3s;
+}
+.nav__link:hover { opacity: 1; }
+.nav__link:hover::after { width: 100%; }
+
+/* ハンバーガー */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 40px; height: 40px;
+  background: none; border: none; cursor: pointer;
+  padding: 0;
+}
+.nav-toggle span {
+  display: block; height: 1.5px; width: 24px;
+  background: var(--brown);
+  transition: transform .3s, opacity .3s;
+}
+.nav-toggle.is-open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.nav-toggle.is-open span:nth-child(2) { opacity: 0; }
+.nav-toggle.is-open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+/* ============================================================
+   ヒーロー
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  /* ★ヒーロー画像差し替え: 下のグラデーションを url("../assets/img/hero.jpg") に置換 */
+  background:
+    linear-gradient(135deg, #efe6d7 0%, #e3d4bf 45%, #d8c6ad 100%);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+/* 外観写真：ぼかして右側からベージュ背景に溶け込ませる */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+  opacity: .5;
+  filter: blur(3px) saturate(.92);
+  /* 左（コピー側）は透明＝ベージュのまま、右にかけて写真をうっすら表示 */
+  -webkit-mask-image: linear-gradient(105deg, transparent 0%, transparent 30%, rgba(0,0,0,.5) 60%, rgba(0,0,0,.9) 100%);
+          mask-image: linear-gradient(105deg, transparent 0%, transparent 30%, rgba(0,0,0,.5) 60%, rgba(0,0,0,.9) 100%);
+  pointer-events: none;
+}
+.hero__overlay {
+  position: absolute; inset: 0;
+  /* 左を濃いめのベージュ霞でコピーの可読性を確保しつつ、右は写真を残す */
+  background:
+    linear-gradient(100deg, rgba(248,242,232,.82) 0%, rgba(248,242,232,.42) 42%, rgba(248,242,232,0) 72%),
+    linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.26));
+  pointer-events: none;
+}
+.hero__content { position: relative; max-width: 640px; padding-top: 72px; }
+.hero__badge {
+  font-family: var(--font-serif);
+  font-size: .8rem;
+  letter-spacing: .28em;
+  color: var(--accent);
+  margin: 0 0 24px;
+}
+.hero__title {
+  font-size: clamp(2.1rem, 6.5vw, 3.7rem);
+  color: var(--brown);
+  letter-spacing: .04em;
+  margin-bottom: 28px;
+}
+.hero__lead { color: var(--ink); font-size: clamp(.95rem, 2.2vw, 1.05rem); margin-bottom: 40px; }
+.hero__scroll {
+  position: absolute;
+  left: 50%; bottom: 28px;
+  transform: translateX(-50%);
+  writing-mode: vertical-rl;
+  font-size: .72rem; letter-spacing: .25em;
+  color: var(--brown);
+}
+.hero__scroll::after {
+  content: ""; display: block;
+  width: 1px; height: 36px; margin: 10px auto 0;
+  background: var(--brown);
+  animation: scrollLine 1.8s ease-in-out infinite;
+  transform-origin: top;
+}
+@keyframes scrollLine {
+  0%, 100% { transform: scaleY(.3); opacity: .3; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* ============================================================
+   コンセプト
+   ============================================================ */
+.concept { background: var(--surface); }
+.concept__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(36px, 6vw, 80px);
+  align-items: center;
+}
+.concept__body { color: var(--ink); margin: 0 0 20px; }
+.section__title + .concept__body { margin-top: 28px; }
+
+/* 画像プレースホルダ（★実写真差し替え時はこのdivをimgへ） */
+.media-placeholder {
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius);
+  color: var(--brown);
+  font-family: var(--font-serif);
+  letter-spacing: .15em;
+  font-size: .85rem;
+  background: linear-gradient(135deg, var(--beige), var(--beige-deep));
+}
+.media-placeholder--concept { aspect-ratio: 4 / 5; }
+
+/* コンセプトの店内画像（横長写真に合わせて 3:2） */
+.concept__img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius);
+  display: block;
+  box-shadow: 0 18px 40px rgba(107, 87, 70, .14);
+}
+
+/* ============================================================
+   メニュー
+   ============================================================ */
+.menu { background: var(--bg); }
+.menu__group { margin-bottom: clamp(40px, 6vw, 64px); }
+.menu__category {
+  font-size: 1.3rem;
+  color: var(--accent);
+  letter-spacing: .12em;
+  padding-bottom: 14px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+}
+/* メニューは1項目ずつ開閉できるアコーディオン（<details>） */
+.menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 720px;
+  margin-inline: auto;
+}
+.menu__item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow .3s, border-color .3s;
+}
+.menu__item[open] {
+  border-color: var(--beige-deep);
+  box-shadow: 0 14px 30px rgba(107, 87, 70, .1);
+}
+.menu__item-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  cursor: pointer;
+  list-style: none;          /* デフォルトの三角マーカーを消す */
+  transition: background .25s;
+}
+.menu__item-head::-webkit-details-marker { display: none; }
+.menu__item-head:hover { background: rgba(231, 219, 201, .25); }
+.menu__name { font-family: var(--font-serif); font-size: 1.08rem; color: var(--brown); }
+.menu__price { font-size: .92rem; color: var(--accent); white-space: nowrap; margin-left: auto; }
+
+/* 開閉トグル（＋ ⇄ −） */
+.menu__toggle { position: relative; width: 16px; height: 16px; flex-shrink: 0; }
+.menu__toggle::before,
+.menu__toggle::after {
+  content: ""; position: absolute; top: 50%; left: 50%;
+  width: 14px; height: 1.5px; background: var(--accent);
+  transform: translate(-50%, -50%); transition: transform .3s;
+}
+.menu__toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+.menu__item[open] .menu__toggle::after { transform: translate(-50%, -50%) rotate(0); }
+
+/* 開いた中身：写真＋説明 */
+.menu__detail {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  padding: 4px 24px 26px;
+  animation: menuOpen .35s ease;
+}
+.menu__detail-body { align-self: center; }
+.media-placeholder--menu { aspect-ratio: 4 / 3; }
+/* メニュー写真（プレースホルダと同じ枠で表示） */
+.menu__photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  display: block;
+}
+@keyframes menuOpen {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.menu__note { font-size: .9rem; color: var(--ink); line-height: 1.85; margin: 0 0 14px; }
+.allergen { font-size: .72rem; color: var(--muted); margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.allergen__tag {
+  display: inline-block;
+  background: var(--beige);
+  color: var(--brown);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: .72rem;
+  letter-spacing: .04em;
+}
+
+.allergen-legend {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(22px, 4vw, 32px);
+  margin-top: 8px;
+}
+.allergen-legend__title {
+  font-family: var(--font-serif);
+  color: var(--brown);
+  margin: 0 0 10px;
+  font-size: 1rem;
+  letter-spacing: .06em;
+}
+.allergen-legend__body { font-size: .82rem; color: var(--muted); margin: 0; line-height: 1.9; }
+
+/* ============================================================
+   予約フォーム
+   ============================================================ */
+.reserve { background: var(--surface); }
+.reserve__inner { max-width: 760px; margin-inline: auto; }
+.reserve__form { display: flex; flex-direction: column; gap: 22px; }
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.form__field { display: flex; flex-direction: column; gap: 9px; }
+.form__field--full { width: 100%; }
+.form__label { font-size: .85rem; color: var(--brown); letter-spacing: .05em; }
+.form__label em {
+  font-style: normal;
+  font-size: .68rem;
+  color: var(--accent);
+  background: var(--beige);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+  letter-spacing: .05em;
+}
+.form__field input,
+.form__field select,
+.form__field textarea {
+  font-family: var(--font-sans);
+  font-size: .95rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px 15px;
+  transition: border-color .25s, box-shadow .25s;
+}
+.form__field input:focus,
+.form__field select:focus,
+.form__field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(62, 90, 71, .12);
+}
+.form__field textarea { resize: vertical; }
+/* バリデーションエラー時 */
+.form__field.is-invalid input,
+.form__field.is-invalid select {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(180, 83, 63, .1);
+}
+.form__error { color: var(--error); font-size: .85rem; margin: -4px 0 0; }
+.form__success {
+  background: var(--beige);
+  color: var(--brown);
+  border-radius: 10px;
+  padding: 18px 20px;
+  font-size: .9rem;
+  margin: 4px 0 0;
+  text-align: center;
+}
+
+/* ============================================================
+   店舗情報 / アクセス
+   ============================================================ */
+.access { background: var(--bg); }
+.access__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(36px, 6vw, 72px);
+  align-items: center;
+}
+.info-list { margin: 28px 0 0; }
+.info-list__row {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.info-list__row dt { color: var(--accent); font-size: .85rem; letter-spacing: .08em; }
+.info-list__row dd { margin: 0; font-size: .92rem; color: var(--ink); }
+.info-list__row dd a { border-bottom: 1px solid var(--line); }
+
+.access__map {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  aspect-ratio: 4 / 3;
+}
+.access__map iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* ============================================================
+   フッター
+   ============================================================ */
+.site-footer {
+  position: relative;
+  background: var(--brown);
+  color: #f4ece0;
+  padding: clamp(48px, 7vw, 72px) 0 32px;
+}
+.footer__inner { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+.logo--footer .logo__ko { color: #fff; }
+.logo--footer .logo__en { color: var(--beige); }
+.footer__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px; }
+.footer__nav a { font-size: .85rem; letter-spacing: .08em; }
+.footer__sns a { display: inline-flex; color: #f4ece0; transition: opacity .25s; }
+.footer__sns a:hover { opacity: .65; }
+.icon-ig { display: block; }
+.footer__copy { font-size: .72rem; color: rgba(244, 236, 224, .6); letter-spacing: .08em; margin: 8px 0 0; }
+
+/* トップへ戻るフローティングボタン */
+.back-to-top {
+  position: fixed;
+  right: clamp(16px, 4vw, 32px);
+  bottom: clamp(16px, 4vw, 32px);
+  z-index: 90;
+  width: 54px; height: 54px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 10px 24px rgba(62, 90, 71, .32);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity .35s, transform .35s, visibility .35s, background .25s;
+}
+.back-to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.back-to-top:hover { opacity: 1; background: var(--accent-soft); transform: translateY(-2px); }
+.back-to-top__icon { width: 26px; height: 26px; display: block; }
+
+/* ============================================================
+   スクロールフェードイン
+   ============================================================ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.fade-in.is-visible { opacity: 1; transform: none; }
+
+/* ============================================================
+   レスポンシブ
+   ============================================================ */
+@media (max-width: 768px) {
+  /* ナビ → ドロワー */
+  .nav-toggle { display: flex; }
+  .nav {
+    position: fixed;
+    inset: 72px 0 auto 0;
+    background: rgba(251, 248, 243, .98);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    transform: translateY(-12px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s, transform .3s, visibility .3s;
+  }
+  .nav.is-open { opacity: 1; visibility: visible; transform: none; }
+  .nav__list { flex-direction: column; gap: 0; padding: 12px 0 24px; }
+  .nav__list li { width: 100%; text-align: center; }
+  .nav__link { display: block; padding: 16px; }
+  .nav__cta-wrap { margin-top: 12px; }
+  .nav__cta-wrap .btn { display: inline-block; }
+
+  .concept__grid,
+  .access__grid { grid-template-columns: 1fr; }
+  .form__row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .menu__detail { grid-template-columns: 1fr; }
+  .media-placeholder--menu { aspect-ratio: 16 / 10; }
+}
+
+@media (max-width: 520px) {
+  .hero__content { padding-top: 48px; }
+}
+
+/* アニメーションを控えたいユーザー向け */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  .fade-in { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
