@@ -429,5 +429,62 @@
   </a>
 
   <script src="js/main.js"></script>
+
+  <!-- ============================== Dify チャットボット ============================== -->
+  <script>
+   window.difyChatbotConfig = {
+    token: 'TEJRoQxQFL7ZSn8K',
+    baseUrl: 'https://udify.app',
+    inputs: {
+      // 開始ノードの変数は削除済みのため指定不要（バブルを押すと即会話が開始）
+    },
+    systemVariables: {
+      // user_id: 'YOU CAN DEFINE USER ID HERE',
+      // conversation_id: 'YOU CAN DEFINE CONVERSATION ID HERE, IT MUST BE A VALID UUID',
+    },
+    userVariables: {
+      // avatar_url: 'YOU CAN DEFINE USER AVATAR URL HERE',
+      // name: 'YOU CAN DEFINE USER NAME HERE',
+    },
+   }
+  </script>
+  <script
+   src="https://udify.app/embed.min.js"
+   id="TEJRoQxQFL7ZSn8K"
+   defer>
+  </script>
+  <style>
+    /* チャットバブル：トップへ戻るボタン（54px）の真上に配置して重なりを回避
+       ※ .back-to-top のデザイン・位置は変更していません */
+    /* 色・アイコンはDify側の設定をそのまま使う（ここでは上書きしない）。
+       位置だけ、トップへ戻るボタンと重ならないよう調整 */
+    #dify-chatbot-bubble-button {
+      /* バブルは48px・戻るボタンは54px。+3px で左右の中心を揃える */
+      right: calc(clamp(16px, 4vw, 32px) + 3px) !important;
+      bottom: calc(clamp(16px, 4vw, 32px) + 54px + 14px) !important;
+      z-index: 95 !important;
+    }
+    #dify-chatbot-bubble-window {
+      /* Dify既定は position:absolute のため、スクロール時にウィンドウが画面外へ出る。
+         viewport 固定にして常に見える位置に留める */
+      position: fixed !important;
+      width: 24rem !important;
+      height: 40rem !important;
+      right: clamp(16px, 4vw, 32px) !important;
+      bottom: calc(clamp(16px, 4vw, 32px) + 54px + 14px + 62px) !important;
+      /* 下オフセット(clamp+54+14+62)と上余白16pxを引き、画面内に必ず収める */
+      max-height: calc(100svh - clamp(16px, 4vw, 32px) - 146px) !important;
+      z-index: 96 !important;
+    }
+    /* スマホ：画面幅に収める */
+    @media (max-width: 460px) {
+      #dify-chatbot-bubble-window {
+        width: calc(100vw - 32px) !important;
+        height: 70svh !important;
+        right: 16px !important;
+        left: auto !important;
+      }
+    }
+  </style>
 </body>
 </html>
