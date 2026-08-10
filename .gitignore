@@ -1,2 +1,5 @@
 .DS_Store
 *.log
+
+# 最適化前の元画像（サイトでは assets/img/ の圧縮版を使用）
+images/
