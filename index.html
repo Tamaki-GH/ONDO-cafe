@@ -22,7 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css" />
+  <!-- ?v= はキャッシュ対策。CSSを更新したらこの数字を増やすと確実に反映される -->
+  <link rel="stylesheet" href="css/style.css?v=2" />
 </head>
 <body>
 
@@ -454,15 +455,14 @@
    defer>
   </script>
   <style>
-    /* チャットバブル：トップへ戻るボタン（54px）の真上に配置して重なりを回避
-       ※ .back-to-top のデザイン・位置は変更していません */
     /* 色・アイコンはDify側の設定をそのまま使う（ここでは上書きしない）。
-       位置だけ、トップへ戻るボタンと重ならないよう調整 */
+       バブルは右下に配置し、ウィンドウの縦スペースを最大限確保する。
+       トップへ戻るボタンは左下へ移動済み（css/style.css の .back-to-top）*/
     #dify-chatbot-bubble-button {
-      /* バブルは48px・戻るボタンは54px。+3px で左右の中心を揃える */
-      right: calc(clamp(16px, 4vw, 32px) + 3px) !important;
-      bottom: calc(clamp(16px, 4vw, 32px) + 54px + 14px) !important;
-      z-index: 95 !important;
+      right: clamp(16px, 4vw, 32px) !important;
+      bottom: clamp(16px, 4vw, 32px) !important;
+      /* 固定ヘッダー(z-index:100)より前面に出す */
+      z-index: 2147483000 !important;
     }
     #dify-chatbot-bubble-window {
       /* Dify既定は position:absolute のため、スクロール時にウィンドウが画面外へ出る。
@@ -471,10 +471,12 @@
       width: 24rem !important;
       height: 40rem !important;
       right: clamp(16px, 4vw, 32px) !important;
-      bottom: calc(clamp(16px, 4vw, 32px) + 54px + 14px + 62px) !important;
-      /* 下オフセット(clamp+54+14+62)と上余白16pxを引き、画面内に必ず収める */
-      max-height: calc(100svh - clamp(16px, 4vw, 32px) - 146px) !important;
-      z-index: 96 !important;
+      /* バブル(48px)の上に14pxあけて配置 */
+      bottom: calc(clamp(16px, 4vw, 32px) + 48px + 14px) !important;
+      /* 下オフセット(clamp+62)と上余白16pxを引き、上端が切れないようにする */
+      max-height: calc(100svh - clamp(16px, 4vw, 32px) - 78px) !important;
+      /* 固定ヘッダー(z-index:100)より前面。使用中はヘッダーに重なってよい */
+      z-index: 2147483001 !important;
     }
     /* スマホ：画面幅に収める */
     @media (max-width: 460px) {

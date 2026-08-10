@@ -475,7 +475,8 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; line-height: 1.45
 /* トップへ戻るフローティングボタン */
 .back-to-top {
   position: fixed;
-  right: clamp(16px, 4vw, 32px);
+  /* チャットボットのバブルを右下に置くため、こちらは左下に配置 */
+  left: clamp(16px, 4vw, 32px);
   bottom: clamp(16px, 4vw, 32px);
   z-index: 90;
   width: 54px; height: 54px;
