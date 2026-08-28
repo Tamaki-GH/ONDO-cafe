@@ -189,7 +189,7 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; line-height: 1.45
     linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.26));
   pointer-events: none;
 }
-.hero__content { position: relative; max-width: 640px; padding-top: 72px; }
+.hero__content { position: relative; max-width: 760px; padding-top: 72px; }
 .hero__badge {
   font-family: var(--font-serif);
   font-size: .8rem;
@@ -198,7 +198,9 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; line-height: 1.45
   margin: 0 0 24px;
 }
 .hero__title {
-  font-size: clamp(2.1rem, 6.5vw, 3.7rem);
+  /* 「ちょうどいい温度で、」(10文字)が1行に収まる上限。br と合わせて常に2行 */
+  font-size: clamp(1.5rem, 8.2vw, 3.7rem);
+  white-space: nowrap;
   color: var(--brown);
   letter-spacing: .04em;
   margin-bottom: 28px;
